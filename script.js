@@ -17,13 +17,16 @@ const ME = {
    span "wide" = full row | "normal" = half row            */
 const CASE_STUDIES = [
   {
-    headline: "Rise Catalyst — Custom Website Build & Lead Capture",
-    title:    "Rise Catalyst Website Build",
+    headline: "Rise Catalyst: 4x More Bookings",
+    title:    "Rise Catalyst: 4x More Bookings",
     category: "Web Application / Business Site",
+    metric:   "4 → 19 bookings/month",
     whoFor:   "Tamada (Co-Founder, Rise Catalyst)",
+    challenge:"Needed a high-converting professional website built quickly.",
+    solution: "Fast, responsive custom website with clear lead conversion pathways.",
     whatBuilt:"Built a custom, fast-loading, fully responsive business website for Rise Catalyst, designed to convert visitors into qualified leads.",
-    outcome:  "Delivered quickly · High lead conversion · Accelerated client acquisition",
-    statBadge:"Fast Turnaround & Lead Growth",
+    outcome:  "4 → 19 bookings/month · Rapid delivery, beautiful design, driving consistent client leads",
+    statBadge:"4 → 19 bookings/month",
     timeline: "5 days from concept to live",
     image:    "images/client_1_poster.jpg",
     demoVideo: "images/client_1.mp4",
@@ -34,13 +37,16 @@ const CASE_STUDIES = [
     live:     true
   },
   {
-    headline: "Service Business Website — Growing Client Inquiry List",
-    title:    "Professional Service Business Site",
+    headline: "Service Business: 15+ New Customers",
+    title:    "Service Business: 15+ New Customers",
     category: "Web Development / Lead Gen",
+    metric:   "15+ customers acquired (first 2 months)",
     whoFor:   "Service Business Client",
+    challenge:"Struggled to build site independently, skeptical about buying from developer.",
+    solution: "Professionally organized custom site with clean UI and streamlined lead capture.",
     whatBuilt:"Designed & built a clean, professionally organized website with streamlined lead capture so potential clients convert effortlessly.",
-    outcome:  "Client list actively growing · 100% automated inquiry capture · High-converting UI",
-    statBadge:"Active Client List Growth",
+    outcome:  "15+ customers acquired (first 2 months) · Client list actively growing, reaping full website benefits",
+    statBadge:"15+ Customers Acquired",
     timeline: "4 days deployment, live in production",
     image:    "images/client_2_poster.jpg",
     demoVideo: "images/client_2.mp4",
@@ -51,16 +57,23 @@ const CASE_STUDIES = [
     live:     true
   },
   {
-    headline: "SEO Website + AI Content Pipeline — 30K Impressions in 6 Weeks",
-    title:    "SEO Site + Content Automation",
-    category: "Web & Content Automation",
-    whoFor:   "UK-based service business",
-    whatBuilt:"Built full website from scratch + n8n workflow that auto-generates SEO content using AI agents for categorization and clustering.",
-    outcome:  "30K impressions in 6 weeks · Ranked for 15+ keywords · Content pipeline runs automatically every month",
-    statBadge:"30K Impressions in 6 Wks",
-    timeline: "5-day initial build, ongoing automation",
-    image:    "images/proj_seo.jpg",
-    stack:    ["Next.js", "Vercel", "n8n", "Claude AI agents", "Airtable"],
+    headline: "Dental Clinic: 4x Appointment Bookings",
+    title:    "Dental Clinic: 4x Appointment Bookings",
+    category: "Healthcare / Booking System",
+    metric:   "4 → 19 bookings/month",
+    whoFor:   "Dental Clinic (Private Practice)",
+    challenge:"Manual booking system losing inquiries after hours.",
+    solution: "Custom booking system integrated with clinic calendar.",
+    whatBuilt:"Built a production booking system with AI appointment reminders, patient follow-ups, and multi-location calendar management.",
+    outcome:  "4 → 19 bookings/month · Zero missed inquiries, 4x booking growth",
+    statBadge:"4 → 19 bookings/month",
+    timeline: "5 days from concept to live",
+    image:    "images/proj_booking.jpg",
+    demoVideo: "images/booking_demo.mp4",
+    demoPreview: "images/booking_demo_preview.mp4",
+    demoPoster: "images/proj_booking.jpg",
+    demoBadge:  "🔊 35s Booking Demo (Sound)",
+    stack:    ["Next.js", "Supabase", "n8n automation", "WhatsApp API"],
     live:     true
   }
 ];
@@ -69,55 +82,70 @@ const WORKFLOWS = [
   {
     title:       "Google Maps Lead Scraper",
     category:    "n8n / Data Extraction",
-    whatItDoes:  "n8n workflow that scrapes business listings from Google Maps, handles concurrent requests, deduplicates by place_id, manages rate limits vs quota errors, and exports clean structured data.",
+    purpose:     "Scrapes business listings + contact info from Google Maps.",
+    output:      "CSV ready for cold outreach campaigns.",
+    impact:      "Saves 4-5 hours manual data collection per list.",
+    whatItDoes:  "n8n workflow that scrapes business listings and contact info from Google Maps, handles concurrency limits, deduplicates places, and exports clean CSVs ready for cold outreach campaigns.",
     image:       "images/wf_gmaps.png",
-    keyMetric:   "Processes 500+ businesses per run · Concurrency caps · Zero duplicate data",
+    keyMetric:   "Saves 4-5 hours manual data collection per list · Output: CSV ready for cold outreach",
     learning:    "Checkpointing and state management matter more than raw speed.",
-    stack:       ["n8n", "Google Maps API", "PostgreSQL", "Rate Limit Queue"]
+    stack:       ["n8n", "Google Maps API", "CSV Export"]
   },
   {
-    title:       "Cold Email Follow-up (State in Gmail)",
+    title:       "Cold Email Follow-up System",
     category:    "Gmail / Email Automation",
-    whatItDoes:  "Gmail automation that encodes campaign metadata in hidden HTML spans, detects when replies come in, switches from broadcast to reply-in-thread sends, and tracks state across multiple sends.",
+    purpose:     "Tracks email opens, clicks, and engagement in Gmail.",
+    features:    "Auto-tags leads by engagement level, smart follow-up triggers.",
+    impact:      "Reduces manual follow-up time by 70%.",
+    whatItDoes:  "Gmail automation powered by n8n and Claude that tracks opens, clicks, and replies. Auto-tags leads by engagement level and fires smart follow-up triggers, reducing manual follow-up time by 70%.",
     image:       "images/wf_cold_email.png",
-    keyMetric:   "Handles reply detection · Self-references for ongoing sequences · Idempotent by design",
+    keyMetric:   "Reduces manual follow-up time by 70% · Auto-tags leads by engagement level",
     learning:    "Hidden spans survive Gmail but not corporate gateways; need opaque IDs and idempotency logs.",
-    stack:       ["n8n", "Gmail API", "HTML Metadata", "Webhooks"]
+    stack:       ["n8n", "Gmail API", "Claude API"]
   },
   {
-    title:       "SEO Keyword Clustering + Content Pipeline",
-    category:    "AI Pipeline / Content Automation",
-    whatItDoes:  "Two parallel n8n paths — one categorizes keywords via AI agent, one finds semantic clusters and generates hub + spoke article ideas, outputting structured data to Airtable.",
+    title:       "SEO Keyword Clustering Pipeline",
+    category:    "AI Pipeline / Content Strategy",
+    purpose:     "Groups keywords by search intent, identifies content gaps.",
+    features:    "Clusters similar keywords, maps to existing content, finds overlap.",
+    impact:      "Organized content strategy for 30K+ monthly impressions.",
+    whatItDoes:  "n8n workflow that groups keywords by search intent, maps them against existing content to identify gaps, and generates structured content strategies powering 30K+ monthly impressions.",
     image:       "images/wf_seo_cluster.png",
-    keyMetric:   "Generates 50+ keyword groups · Auto-creates content calendar · Runs on monthly schedule",
+    keyMetric:   "Organized content strategy for 30K+ monthly impressions · Intent clustering",
     learning:    "AI clustering isn't deterministic; embeddings + clustering > LLM-only for stability; schema validation at API level prevents JSON breaks.",
-    stack:       ["n8n", "Claude API", "Embeddings", "Airtable API"]
+    stack:       ["n8n", "Airtable", "Claude API"]
   },
   {
     title:       "AI Model Evaluator",
     category:    "LLM Benchmarking / Automation",
-    whatItDoes:  "Tests same prompt across Claude, GPT-4, and Gemini in parallel, scores each on clarity/accuracy, and generates comparison reports for internal testing and client evaluations.",
+    purpose:     "Benchmarks Claude vs GPT-4 vs Gemini on same prompts.",
+    features:    "Parallel API calls, comparison scoring, cost analysis.",
+    impact:      "Data-driven model selection for production use.",
+    whatItDoes:  "Framework performing parallel API calls to Claude, GPT-4, and Gemini with identical prompts, generating side-by-side comparison scorecards and cost analyses for data-driven model selection.",
     image:       "images/wf_model_eval.png",
-    keyMetric:   "Runs 100+ test prompts · Automated scorecards · Pinpoints winning model per use case",
+    keyMetric:   "Data-driven model selection for production use · Parallel API calls & cost analysis",
     learning:    "Structured output matters; parse-and-retry beats prompt wording; parallel testing reveals real differences.",
-    stack:       ["n8n", "OpenAI API", "Anthropic API", "Google Gemini API"]
+    stack:       ["Claude API", "OpenAI API", "Google Gemini API"]
   }
 ];
 
 const BUILDING_NOW = [
   {
-    title:    "Multi-Tenant Plumber SaaS",
-    status:   "Active development, beta with 2 clients",
-    desc:     "Full SaaS platform for plumbers — WhatsApp AI lead capture, email automation, invoicing, and appointment follow-ups. Currently in beta with 2 clients, ready for broader launch.",
-    stack:    ["Next.js", "Supabase", "n8n", "Claude API"],
-    progress: "Beta Live"
+    title:    "Multi-tenant Plumber SaaS",
+    status:   "In active development",
+    what:     "White-label booking + dispatch system for service businesses.",
+    desc:     "White-label booking + dispatch system for service businesses — featuring automated AI lead capture, dispatch scheduling, invoicing, and customer follow-up workflows.",
+    stack:    ["Next.js", "Supabase", "n8n"],
+    progress: "Ready Q4 2026"
   },
   {
-    title:    "AI Model Evaluator Workflow",
-    status:   "In use, framework complete",
-    desc:     "n8n workflow that tests the same prompt against Claude, GPT-4, and Gemini in parallel, scores them on clarity/accuracy, and generates comparison reports. Used for internal testing and client evaluations.",
-    stack:    ["n8n", "Claude API", "OpenAI API", "Gemini API"],
-    progress: "Framework Complete"
+    title:    "AI Model Evaluator",
+    status:   "MVP complete, expanding test suite",
+    what:     "Framework for benchmarking LLMs on real production tasks.",
+    useCase:  "Help teams choose the right model for their workflow.",
+    desc:     "Framework for benchmarking LLMs on real production tasks — helps teams evaluate Claude vs GPT-4 vs Gemini on accuracy, speed, and cost to choose the right model for their specific workflow.",
+    stack:    ["Claude API", "OpenAI API", "Gemini API"],
+    progress: "MVP Live"
   }
 ];
 
@@ -593,45 +621,52 @@ function openProjectModal(index) {
   const content = document.getElementById('proj-modal-content');
   if (!modal || !content) return;
 
-  const highlights = [
-    `Designed for real production use with high-reliability automated workflows.`,
-    `Seamlessly handles incoming data, error recovery, and user interactions automatically.`,
-    `Delivers instant notifications & status updates for complete operational transparency.`
-  ];
-
   content.innerHTML = `
     <img src="${p.image}" alt="${p.title}" class="modal-hero-img">
     <div class="modal-body">
-      <div class="modal-badges">
+      <!-- 1. OUTCOME METRIC IS THE FIRST THING ON THE PAGE -->
+      <div class="modal-metric-banner">
+        <span class="modal-metric-icon">🏆</span>
+        <div class="modal-metric-content">
+          <span class="modal-metric-label">Key Outcome Metric</span>
+          <h2 class="modal-metric-val">${p.metric || p.statBadge || p.outcome}</h2>
+        </div>
+      </div>
+
+      <div class="modal-badges" style="margin-top:16px;">
         <span class="badge-type">${p.category}</span>
         <span class="badge-type" style="background:rgba(217,119,6,0.08); color:var(--amber); border-color:rgba(217,119,6,0.2);">⚡ ${p.timeline}</span>
         ${p.live ? `<span class="badge-live"><span class="badge-live-dot"></span>Live in Production</span>` : ''}
       </div>
-      <h2 class="modal-title">${p.headline || p.title}</h2>
-      <p class="modal-tagline"><strong>Outcome:</strong> ${p.outcome}</p>
 
+      <h2 class="modal-title" style="margin-top:14px;">${p.headline || p.title}</h2>
+
+      <!-- 2. WHAT CHANGED (RESULTS FIRST) -->
+      <div class="modal-section" style="margin-top:20px;">
+        <h4 class="modal-sec-title">What Changed &amp; Delivered Results</h4>
+        <p class="modal-sec-text"><strong>Outcome:</strong> ${p.outcome}</p>
+      </div>
+
+      <!-- 3. STORY (CHALLENGE & SOLUTION) -->
       <div class="modal-section">
-        <h4 class="modal-sec-title">Who it was built for</h4>
-        <p class="modal-sec-text">${p.whoFor}</p>
+        <h4 class="modal-sec-title">Client Challenge</h4>
+        <p class="modal-sec-text">${p.challenge || `Needed high-converting custom system built quickly for real operational growth.`}</p>
       </div>
 
       <div class="modal-section">
-        <h4 class="modal-sec-title">What was built</h4>
-        <p class="modal-sec-text">${p.whatBuilt}</p>
-        <ul class="modal-highlights">
-          ${highlights.map(h => `<li>${h}</li>`).join('')}
-        </ul>
+        <h4 class="modal-sec-title">The Solution Deployed</h4>
+        <p class="modal-sec-text">${p.solution || p.whatBuilt}</p>
       </div>
 
       <div class="modal-section">
-        <h4 class="modal-sec-title">Tech Stack &amp; Tools Used</h4>
+        <h4 class="modal-sec-title">Tech Stack &amp; Infrastructure</h4>
         <div class="modal-stack-list">
           ${p.stack.map(s => `<span class="modal-stack-tag">${s}</span>`).join('')}
         </div>
       </div>
 
       <div class="modal-cta">
-        <span class="modal-cta-text">Need a similar solution for your business?</span>
+        <span class="modal-cta-text">Need a similar outcome for your business?</span>
         <a href="https://wa.me/919258706148?text=Hi%20Nitin,%20I'm%20interested%20in%20a%20project%20similar%20to%20${encodeURIComponent(p.title)}" 
            target="_blank" class="btn btn-primary" style="padding:10px 20px; font-size:0.85rem;">
           Discuss on WhatsApp &thinsp;→

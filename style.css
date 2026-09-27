@@ -2075,4 +2075,22 @@ html { -webkit-text-size-adjust: 100%; }
   }
 }
 
+/* ============================================================
+   MODAL OUTCOME METRIC BANNER
+============================================================ */
+.modal-metric-banner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: linear-gradient(135deg, rgba(217, 119, 6, 0.12), rgba(217, 119, 6, 0.04));
+  border: 1.5px solid rgba(217, 119, 6, 0.35);
+  padding: 18px 24px;
+  border-radius: var(--r-lg);
+  margin-bottom: 20px;
+}
+.modal-metric-icon { font-size: 1.8rem; }
+.modal-metric-label { display: block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--amber); }
+.modal-metric-val { font-family: 'Outfit', var(--sans); font-size: 1.45rem; font-weight: 800; color: var(--text-h); margin: 0; line-height: 1.2; }
+
+
 
