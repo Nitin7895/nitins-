@@ -25,7 +25,8 @@
       <div class="nav-links">
         <a href="#case-studies" class="nav-link">Proof &amp; Work</a>
         <a href="#workflows" class="nav-link">AI Workflows</a>
-        <a href="#building-now" class="nav-link">Active Builds</a>
+        <a href="#roi-calculator" class="nav-link">ROI Calculator</a>
+        <a href="#process" class="nav-link">Process</a>
         <a href="#contact" class="nav-link">Get in Touch</a>
       </div>
     </div>
@@ -99,6 +100,115 @@
 
       <div class="workflows-list" id="workflows-list">
         <!-- Dynamically rendered 4 production workflows -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       4. INTERACTIVE AI ROI CALCULATOR
+  ═══════════════════════════════════════ -->
+  <section id="roi-calculator">
+    <div class="container">
+      <div class="roi-card reveal-up">
+        <div class="section-header reveal-up" style="margin-bottom: 32px;">
+          <span class="section-eyebrow">Estimate Your Savings</span>
+          <h2 class="section-title">Calculate your potential AI automation ROI.</h2>
+          <p class="section-sub">See how many hours and dollars your team saves each month by replacing repetitive manual tasks with custom AI workflows.</p>
+        </div>
+
+        <div class="roi-grid">
+          <!-- Controls Column -->
+          <div class="roi-controls-col">
+            <div class="roi-control-group">
+              <div class="roi-control-label-row">
+                <label for="roi-team-size" class="roi-label">Team Members Handling Repetitive Tasks</label>
+                <span class="roi-val-badge" id="val-team-size">3 people</span>
+              </div>
+              <input type="range" id="roi-team-size" min="1" max="20" value="3" class="roi-slider">
+            </div>
+
+            <div class="roi-control-group">
+              <div class="roi-control-label-row">
+                <label for="roi-hours-per-person" class="roi-label">Manual Hours Spent / Person / Week</label>
+                <span class="roi-val-badge" id="val-hours-per-person">10 hrs/wk</span>
+              </div>
+              <input type="range" id="roi-hours-per-person" min="2" max="30" value="10" class="roi-slider">
+            </div>
+
+            <div class="roi-control-group">
+              <div class="roi-control-label-row">
+                <label for="roi-hourly-rate" class="roi-label">Estimated Team Hourly Cost ($)</label>
+                <span class="roi-val-badge" id="val-hourly-rate">$40 / hr</span>
+              </div>
+              <input type="range" id="roi-hourly-rate" min="20" max="150" step="5" value="40" class="roi-slider">
+            </div>
+          </div>
+
+          <!-- Display Results Column -->
+          <div class="roi-results-col">
+            <div class="roi-result-card">
+              <span class="roi-res-icon">⏱️</span>
+              <div class="roi-res-info">
+                <span class="roi-res-label">Monthly Hours Saved</span>
+                <span class="roi-res-val" id="res-hours-saved">120 hrs / mo</span>
+              </div>
+            </div>
+
+            <div class="roi-result-card highlight">
+              <span class="roi-res-icon">💵</span>
+              <div class="roi-res-info">
+                <span class="roi-res-label">Estimated Monthly Cost Saved</span>
+                <span class="roi-res-val" id="res-cost-saved">$4,800 / mo</span>
+              </div>
+            </div>
+
+            <div class="roi-result-card">
+              <span class="roi-res-icon">⚡</span>
+              <div class="roi-res-info">
+                <span class="roi-res-label">Estimated System Payback</span>
+                <span class="roi-res-val" id="res-payback">&lt; 12 Days</span>
+              </div>
+            </div>
+
+            <a href="https://wa.me/919258706148?text=Hi%20Nitin,%20I'd%20like%20to%20discuss%20an%20automation%20project%20to%20save%20time" 
+               target="_blank" class="btn btn-primary btn-full" style="margin-top: 10px;">
+              Discuss this automation on WhatsApp &thinsp;→
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       5. 3-STEP RAPID ENGAGEMENT PROCESS
+  ═══════════════════════════════════════ -->
+  <section id="process">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <span class="section-eyebrow">Rapid Delivery Process</span>
+        <h2 class="section-title">From manual bottleneck to live system in 5–7 days.</h2>
+        <p class="section-sub">Zero agency bloat. Clear communication, live production testing, and direct handover.</p>
+      </div>
+
+      <div class="process-grid">
+        <div class="process-card reveal-up" style="transition-delay:0s">
+          <span class="process-num">01</span>
+          <h3 class="process-title">Discovery &amp; Audit (Day 1)</h3>
+          <p class="process-note">Identify your manual bottlenecks, map the data inputs/outputs, and lock in a clear fixed scope and delivery timeline.</p>
+        </div>
+
+        <div class="process-card reveal-up" style="transition-delay:0.12s">
+          <span class="process-num">02</span>
+          <h3 class="process-title">Build &amp; Live Sprint (Days 2–6)</h3>
+          <p class="process-note">Rapid engineering using Next.js, Supabase, n8n, or AI model APIs. Built with automatic error retry queues and live user testing.</p>
+        </div>
+
+        <div class="process-card reveal-up" style="transition-delay:0.24s">
+          <span class="process-num">03</span>
+          <h3 class="process-title">Handover &amp; Training (Day 7)</h3>
+          <p class="process-note">100% code &amp; workflow ownership transferred directly to your accounts + Loom video walkthroughs and ongoing support.</p>
+        </div>
       </div>
     </div>
   </section>

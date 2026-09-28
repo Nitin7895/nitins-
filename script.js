@@ -172,6 +172,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initChatbot();
   initProjectModal();
   initTestimonials();
+  initRoiCalculator();
   document.getElementById('footer-year').textContent = `© ${new Date().getFullYear()}`;
 });
 
@@ -720,6 +721,51 @@ function initTestimonials() {
       }
     });
   });
+}
+
+/* ── Interactive AI ROI Calculator Handler ───────────────────────────── */
+function initRoiCalculator() {
+  const teamInput   = document.getElementById('roi-team-size');
+  const hoursInput  = document.getElementById('roi-hours-per-person');
+  const rateInput   = document.getElementById('roi-hourly-rate');
+
+  const valTeam     = document.getElementById('val-team-size');
+  const valHours    = document.getElementById('val-hours-per-person');
+  const valRate     = document.getElementById('val-hourly-rate');
+
+  const resHours    = document.getElementById('res-hours-saved');
+  const resCost     = document.getElementById('res-cost-saved');
+  const resPayback  = document.getElementById('res-payback');
+
+  if (!teamInput || !hoursInput || !rateInput) return;
+
+  const calculate = () => {
+    const team  = parseInt(teamInput.value, 10);
+    const hours = parseInt(hoursInput.value, 10);
+    const rate  = parseInt(rateInput.value, 10);
+
+    if (valTeam) valTeam.textContent = `${team} ${team === 1 ? 'person' : 'people'}`;
+    if (valHours) valHours.textContent = `${hours} hrs/wk`;
+    if (valRate) valRate.textContent = `$${rate} / hr`;
+
+    const totalWeeklyHours = team * hours;
+    const monthlyHoursSaved = Math.round(totalWeeklyHours * 4.33 * 0.7);
+    const monthlyCostSaved  = Math.round(monthlyHoursSaved * rate);
+
+    let paybackDays = "< 7 Days";
+    if (monthlyCostSaved < 2000) paybackDays = "< 14 Days";
+    else if (monthlyCostSaved < 5000) paybackDays = "< 10 Days";
+
+    if (resHours) resHours.textContent = `${monthlyHoursSaved.toLocaleString()} hrs / mo`;
+    if (resCost)  resCost.textContent  = `$${monthlyCostSaved.toLocaleString()} / mo`;
+    if (resPayback) resPayback.textContent = paybackDays;
+  };
+
+  [teamInput, hoursInput, rateInput].forEach(inp => {
+    inp.addEventListener('input', calculate);
+  });
+
+  calculate();
 }
 
 
