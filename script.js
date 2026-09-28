@@ -55,26 +55,6 @@ const CASE_STUDIES = [
     demoBadge:  "🔊 54s Client Verification (Sound)",
     stack:    ["React", "Next.js", "n8n automation", "Formspree"],
     live:     true
-  },
-  {
-    headline: "Dental Clinic: 4x Appointment Bookings",
-    title:    "Dental Clinic: 4x Appointment Bookings",
-    category: "Healthcare / Booking System",
-    metric:   "4 → 19 bookings/month",
-    whoFor:   "Dental Clinic (Private Practice)",
-    challenge:"Manual booking system losing inquiries after hours.",
-    solution: "Custom booking system integrated with clinic calendar.",
-    whatBuilt:"Built a production booking system with AI appointment reminders, patient follow-ups, and multi-location calendar management.",
-    outcome:  "4 → 19 bookings/month · Zero missed inquiries, 4x booking growth",
-    statBadge:"4 → 19 bookings/month",
-    timeline: "5 days from concept to live",
-    image:    "images/proj_booking.jpg",
-    demoVideo: "images/booking_demo.mp4",
-    demoPreview: "images/booking_demo_preview.mp4",
-    demoPoster: "images/proj_booking.jpg",
-    demoBadge:  "🔊 35s Booking Demo (Sound)",
-    stack:    ["Next.js", "Supabase", "n8n automation", "WhatsApp API"],
-    live:     true
   }
 ];
 
