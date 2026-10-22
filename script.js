@@ -161,6 +161,7 @@ const TOOLS = [
 ============================================================ */
 
 document.addEventListener('DOMContentLoaded', () => {
+  initLenis();
   applyMeta();
   renderTicker();
   renderCaseStudies();
@@ -168,6 +169,8 @@ document.addEventListener('DOMContentLoaded', () => {
   renderBuildingNow();
   initNav();
   initScrollAnimations();
+  initParallax();
+  initCounters();
   initForm();
   initChatbot();
   initProjectModal();
@@ -175,6 +178,48 @@ document.addEventListener('DOMContentLoaded', () => {
   initRoiCalculator();
   document.getElementById('footer-year').textContent = `© ${new Date().getFullYear()}`;
 });
+
+/* ── Lenis Smooth Inertia Scroll ─────────────────── */
+let lenis = null;
+function initLenis() {
+  if (typeof Lenis !== 'undefined') {
+    try {
+      lenis = new Lenis({
+        duration: 1.2,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        orientation: 'vertical',
+        smoothWheel: true,
+        wheelMultiplier: 1,
+        touchMultiplier: 1.5,
+      });
+
+      function raf(time) {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+      }
+      requestAnimationFrame(raf);
+
+      // Handle anchor links smooth scroll
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          const targetId = this.getAttribute('href');
+          if (!targetId || targetId === '#') {
+            e.preventDefault();
+            lenis.scrollTo(0);
+            return;
+          }
+          const target = document.querySelector(targetId);
+          if (target) {
+            e.preventDefault();
+            lenis.scrollTo(target, { offset: -90 });
+          }
+        });
+      });
+    } catch (err) {
+      console.warn('Lenis init error:', err);
+    }
+  }
+}
 
 /* ── Meta ───────────────────────────────────────── */
 function applyMeta() {}
@@ -447,17 +492,26 @@ function initCounters() {
   counters.forEach(el => io.observe(el));
 }
 
-/* ── Parallax — hero photo moves slowly on scroll ── */
+/* ── Parallax — hero photo and text move with subtle depth on scroll ── */
 function initParallax() {
   const photo = document.getElementById('hero-photo');
-  if (!photo) return;
+  const heroText = document.querySelector('.hero-text');
+  const orb1 = document.querySelector('.glow-orb-1');
+  const orb2 = document.querySelector('.glow-orb-2');
+  if (!photo && !heroText) return;
+
   let ticking = false;
   window.addEventListener('scroll', () => {
     if (ticking) return;
     requestAnimationFrame(() => {
       const y = window.scrollY;
       if (y < window.innerHeight * 1.5) {
-        photo.style.transform = `translateY(${y * 0.12}px)`;
+        if (photo) photo.style.transform = `translateY(${y * 0.12}px)`;
+        if (heroText && window.innerWidth > 768) {
+          heroText.style.transform = `translateY(${y * 0.05}px)`;
+        }
+        if (orb1) orb1.style.transform = `translateY(${y * 0.15}px)`;
+        if (orb2) orb2.style.transform = `translateY(${-y * 0.1}px)`;
       }
       ticking = false;
     });

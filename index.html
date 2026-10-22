@@ -10,10 +10,18 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✦</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
 </head>
 <body>
+
+  <!-- Ambient Cinematic Glows -->
+  <div class="ambient-glow-bg" aria-hidden="true">
+    <div class="glow-orb glow-orb-1"></div>
+    <div class="glow-orb glow-orb-2"></div>
+    <div class="glow-orb glow-orb-3"></div>
+  </div>
 
   <!-- Scroll progress bar -->
   <div id="scroll-progress"></div>
@@ -29,6 +37,7 @@
         <a href="#process" class="nav-link">Process</a>
         <a href="#contact" class="nav-link">Get in Touch</a>
       </div>
+      <a href="#contact" class="nav-cta-btn">Let's talk &thinsp;↗</a>
     </div>
   </nav>
 
@@ -38,9 +47,9 @@
   <section id="hero">
     <div class="container hero-layout">
       <div class="hero-text">
-        <span class="hero-eyebrow animate-hero">Freelance Developer &amp; AI Specialist</span>
+        <span class="hero-eyebrow animate-hero"><span class="eyebrow-pulse"></span>Freelance Developer &amp; AI Specialist</span>
         <h1 class="hero-name animate-hero">
-          I build production web apps, AI voice agents, and automations for growing businesses.
+          I build production web apps, <span class="gradient-text">AI voice agents</span>, and automations for growing businesses.
         </h1>
         <p class="hero-tagline animate-hero">
           Fast turnarounds using Next.js, Supabase, n8n, and OpenAI — built to scale, tested with real users, and delivered without agency fluff.

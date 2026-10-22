@@ -3,7 +3,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 
 const OUT = path.join('C:\\Users\\nitin\\.gemini\\antigravity\\brain\\842fb688-065c-4ba1-af30-b8ce6ad127ea');
-const URL = 'http://localhost:3000';
+const URL = 'http://localhost:8080';
 
 console.log('Output dir:', OUT);
 
@@ -17,8 +17,10 @@ async function openPage(width, height) {
   const page = await browser.newPage();
   await page.setViewport({ width, height, deviceScaleFactor: 1 });
   await page.goto(URL, { waitUntil: 'networkidle2', timeout: 45000 });
-  // Trigger all animations visible
   await page.evaluate(() => {
+    document.querySelectorAll('img').forEach(img => {
+      img.loading = 'eager';
+    });
     document.querySelectorAll('.reveal-up, .reveal-left, .reveal-right, .animate-on-scroll').forEach(el => {
       el.classList.add('visible');
     });
